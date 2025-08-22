@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الجرابيع</title>
+    <!-- تضمين مكتبة Tailwind CSS من CDN لتصميم عصري وسريع -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تضمين مكتبة Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* الخطوط */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        /* الألوان الافتراضية للوضع الفاتح (تم تعديلها لتكون أكثر نعومة) */
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        .bg-card {
+            background-color: #fefefe;
+        }
+        .text-main {
+            color: #4a90e2;
+        }
+        .text-secondary {
+            color: #777;
+        }
+
+        /* ألوان الوضع الداكن */
+        body.dark-mode {
+            background-color: #121212;
+            color: #f0f0f0;
+        }
+        body.dark-mode .bg-card {
+            background-color: #1e1e1e;
+        }
+        body.dark-mode .text-main {
+            color: #90caf9;
+        }
+        body.dark-mode .text-secondary {
+            color: #bbb;
+        }
+        
+        /* تأثيرات الانبعاث و الاهتزاز للأيقونات */
+        .icon-pulse {
+            transition: transform 0.2s ease-in-out;
+            animation: pulse-animation 1.5s infinite;
+        }
+        .icon-pulse:hover {
+            transform: scale(1.1);
+        }
+        @keyframes pulse-animation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* تأثيرات الانتقال الاحترافية */
+        .page-transition {
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* إخفاء الصفحات */
+        .page-transition.hidden {
+            opacity: 0;
+            display: none;
+        }
+
+        /* تأثير ظهور المحتوى */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* إخفاء شريط التمرير */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* تنسيق إطار الفيديو */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* تنسيق زر الـ WhatsApp */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            border-radius: 50%;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+        }
+        
+        /* تنسيق الرصيد */
+        .balance-box {
+            background: linear-gradient(45deg, #4a90e2, #50c9c3);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-button {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* تنسيق رسالة الهدية */
+        .gift-message {
+            animation: gift-animation 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        @keyframes gift-animation {
+            0% { opacity: 0; transform: translateY(-20px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* تنسيق الأيقونات المربعة */
+        .grade-card {
+            aspect-ratio: 1 / 1;
+        }
+
+        /* تنسيق النافذة المنبثقة */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            animation: fadeInModal 0.3s ease-in-out;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .dark-mode .modal-content {
+            background-color: #1e1e1e;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+
+    <!-- زر الوضع الداكن -->
+    <button id="theme-toggle" class="fixed top-4 left-4 z-50 p-3 rounded-full bg-white dark:bg-gray-800 shadow-md transition-colors duration-300">
+        <i id="theme-icon" class="fa-solid fa-moon text-gray-800 dark:text-gray-100"></i>
+    </button>
+    
+    <!-- زر دعم واتساب -->
+    <a href="https://wa.me/201274550579" target="_blank" class="whatsapp-button">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="w-16 h-16">
+    </a>
+    
+    <!-- صفحة البداية -->
+    <div id="home-page" class="page-transition min-h-screen flex flex-col items-center justify-center p-4">
+        <header class="w-full max-w-4xl flex justify-between items-center py-6 px-4 fade-in">
+            <h1 class="text-4xl font-bold text-main cursor-pointer" onclick="showPage('home-page')">منصة الجرابيع</h1>
+            <nav class="flex items-center space-x-4 space-x-reverse">
+                <!-- أيقونات التواصل الاجتماعي -->
+                <a href="https://www.facebook.com/omar.ashraf.960403" target="_blank" class="text-3xl icon-pulse mx-2">
+                    <i class="fab fa-facebook-f text-[#4267B2]"></i>
+                </a>
+                <a href="https://www.youtube.com/@OmarAshraf7lbsaa" target="_blank" class="text-3xl icon-pulse mx-2">
+                    <i class="fab fa-youtube text-[#FF0000]"></i>
+                </a>
+                <!-- أزرار تسجيل الدخول و إنشاء الحساب -->
+                <button id="show-login-btn" class="bg-main text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-opacity-80 transition-transform transform hover:scale-105">تسجيل الدخول</button>
+                <button id="show-register-btn" class="bg-gray-600 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-opacity-80 transition-transform transform hover:scale-105">إنشاء حساب</button>
+            </nav>
+        </header>
+        <main class="text-center mt-12 w-full max-w-2xl fade-in">
+            <h2 class="text-5xl font-extrabold text-gray-900 dark:text-gray-50 mb-4">أهلاً بك في منصة التعلم الأفضل!</h2>
+            <p class="text-xl text-secondary mb-8 leading-relaxed">تعلم بأسلوب مختلف ومنهج احترافي لطلاب الثانوية العامة</p>
+        </main>
+    </div>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="login-page" class="page-transition hidden min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="bg-card p-8 rounded-2xl shadow-xl w-full max-w-md text-center fade-in">
+            <h2 class="text-3xl font-bold text-main mb-6">تسجيل الدخول</h2>
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <input type="email" id="login-email" placeholder="البريد الإلكتروني" required class="w-full px-5 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main focus:border-transparent transition-all">
+                </div>
+                <div class="relative">
+                    <input type="password" id="login-password" placeholder="كلمة المرور" required class="w-full px-5 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main focus:border-transparent transition-all">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700 transition" onclick="togglePasswordVisibility('login-password', this)">
+                        <i class="fa-solid fa-eye-slash"></i>
+                    </span>
+                </div>
+                <a id="forgot-password-link" href="#" class="block text-right text-sm text-main hover:underline transition-colors">نسيت كلمة المرور؟</a>
+                <button type="submit" class="w-full bg-main text-white py-3 rounded-xl font-bold shadow-lg hover:bg-opacity-90 transition-transform transform hover:scale-105">تسجيل الدخول</button>
+            </form>
+            <!-- زر العودة -->
+            <button id="back-from-login" class="mt-4 text-secondary hover:text-main transition-colors" onclick="history.back()">العودة للصفحة السابقة</button>
+        </div>
+    </div>
+
+    <!-- صفحة إنشاء حساب -->
+    <div id="register-page" class="page-transition hidden min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="bg-card p-8 rounded-2xl shadow-xl w-full max-w-2xl text-center fade-in">
+            <h2 class="text-3xl font-bold text-main mb-6">إنشاء حساب جديد</h2>
+            <form id="register-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="text" id="reg-first-name" placeholder="الاسم الأول" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main">
+                    <input type="text" id="reg-second-name" placeholder="الاسم الثاني" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main">
+                    <input type="text" id="reg-third-name" placeholder="الاسم الثالث" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main">
+                </div>
+                <div>
+                    <input type="tel" id="reg-student-phone" placeholder="رقم هاتف الطالب" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main">
+                </div>
+                <div>
+                    <input type="tel" id="reg-guardian-phone" placeholder="رقم هاتف ولي الأمر" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <select id="reg-governorate" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main">
+                        <option value="">اختر المحافظة</option>
+                        <option value="Cairo">القاهرة</option>
+                        <option value="Alexandria">الإسكندرية</option>
+                        <option value="Giza">الجيزة</option>
+                        <option value="Qalyubia">القليوبية</option>
+                        <option value="Monufia">المنوفية</option>
+                        <option value="Sharqia">الشرقية</option>
+                        <option value="Dakahlia">الدقهلية</option>
+                        <option value="Gharbia">الغربية</option>
+                        <option value="Kafr El Sheikh">كفر الشيخ</option>
+                        <option value="Beheira">البحيرة</option>
+                        <option value="Damietta">دمياط</option>
+                        <option value="Ismailia">الإسماعيلية</option>
+                        <option value="Suez">السويس</option>
+                        <option value="Port Said">بورسعيد</option>
+                        <option value="North Sinai">شمال سيناء</option>
+                        <option value="South Sinai">جنوب سيناء</option>
+                        <option value="Matrouh">مطروح</option>
+                        <option value="Red Sea">البحر الأحمر</option>
+                        <option value="New Valley">الوادي الجديد</option>
+                        <option value="Fayoum">الفيوم</option>
+                        <option value="Beni Suef">بني سويف</option>
+                        <option value="Minya">المنيا</option>
+                        <option value="Assiut">أسيوط</option>
+                        <option value="Sohag">سوهاج</option>
+                        <option value="Qena">قنا</option>
+                        <option value="Luxor">الأقصر</option>
+                        <option value="Aswan">أسوان</option>
+                    </select>
+                    <select id="reg-grade" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main">
+                        <option value="">اختر المرحلة</option>
+                        <option value="1">أول ثانوي</option>
+                        <option value="2">ثاني ثانوي</option>
+                        <option value="3">ثالث ثانوي</option>
+                    </select>
+                </div>
+                <div>
+                    <input type="email" id="reg-email" placeholder="البريد الإلكتروني" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main">
+                </div>
+                <div class="relative">
+                    <input type="password" id="reg-password" placeholder="كلمة المرور" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700 transition" onclick="togglePasswordVisibility('reg-password', this)">
+                        <i class="fa-solid fa-eye-slash"></i>
+                    </span>
+                </div>
+                <button type="submit" class="w-full bg-main text-white py-3 rounded-xl font-bold shadow-lg hover:bg-opacity-90 transition-transform transform hover:scale-105">إنشاء الحساب</button>
+            </form>
+            <!-- زر العودة -->
+            <button id="back-from-register" class="mt-4 text-secondary hover:text-main transition-colors" onclick="history.back()">العودة للصفحة السابقة</button>
+        </div>
+    </div>
+    
+    <!-- صفحة نسيت كلمة المرور -->
+    <div id="forgot-password-page" class="page-transition hidden min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="bg-card p-8 rounded-2xl shadow-xl w-full max-w-md text-center fade-in">
+            <h2 class="text-3xl font-bold text-main mb-6">إعادة تعيين كلمة المرور</h2>
+            <form id="forgot-password-form" class="space-y-6">
+                <div>
+                    <input type="email" id="forgot-email" placeholder="البريد الإلكتروني" required class="w-full px-5 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main transition-all">
+                </div>
+                <div class="relative">
+                    <input type="password" id="forgot-password" placeholder="كلمة المرور الجديدة" required class="w-full px-5 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main transition-all">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700 transition" onclick="togglePasswordVisibility('forgot-password', this)">
+                        <i class="fa-solid fa-eye-slash"></i>
+                    </span>
+                </div>
+                <div class="relative">
+                    <input type="password" id="forgot-confirm-password" placeholder="تأكيد كلمة المرور الجديدة" required class="w-full px-5 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main transition-all">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700 transition" onclick="togglePasswordVisibility('forgot-confirm-password', this)">
+                        <i class="fa-solid fa-eye-slash"></i>
+                    </span>
+                </div>
+                <button type="submit" class="w-full bg-main text-white py-3 rounded-xl font-bold shadow-lg hover:bg-opacity-90 transition-transform transform hover:scale-105">إعادة التعيين</button>
+            </form>
+            <!-- زر العودة -->
+            <button id="back-from-forgot-password" class="mt-4 text-secondary hover:text-main transition-colors" onclick="history.back()">العودة لتسجيل الدخول</button>
+        </div>
+    </div>
+
+    <!-- لوحة تحكم المستخدم -->
+    <div id="dashboard-page" class="page-transition hidden min-h-screen p-4">
+        <header class="w-full flex justify-between items-center py-6 px-4 fade-in">
+            <h1 class="text-3xl font-bold text-main cursor-pointer" onclick="showPage('home-page')">منصة الجرابيع</h1>
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <button id="show-profile-btn" class="flex items-center space-x-2 space-x-reverse text-lg font-semibold text-main hover:text-main-dark transition-colors">
+                    <i class="fa-solid fa-user text-xl"></i>
+                    <span>الملف الشخصي</span>
+                </button>
+                <button id="logout-btn" class="bg-red-500 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-opacity-80 transition-transform transform hover:scale-105">تسجيل الخروج</button>
+            </div>
+        </header>
+
+        <main class="container mx-auto mt-8 px-4 fade-in">
+            <!-- رسالة الهدية -->
+            <div id="gift-alert" class="hidden bg-green-500 text-white p-6 rounded-2xl shadow-lg mb-8 text-center gift-message">
+                <p class="text-2xl font-bold">🎉 تهانينا! لقد حصلت على 500 جنيه هدية! 🎉</p>
+            </div>
+            
+            <h2 class="text-3xl font-bold mb-6 text-main">اختر صفك الدراسي</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- الصف الأول ثانوي -->
+                <div class="grade-card flex flex-col items-center justify-center p-8 rounded-2xl bg-card shadow-xl cursor-pointer card-button" onclick="showGradeContent('1')">
+                    <i class="fa-solid fa-cube text-5xl mb-4 text-main"></i>
+                    <p class="text-2xl font-bold">الصف الأول ثانوي</p>
+                </div>
+                
+                <!-- الصف الثاني ثانوي -->
+                <div class="grade-card flex flex-col items-center justify-center p-8 rounded-2xl bg-card shadow-xl cursor-pointer card-button" onclick="showGradeContent('2')">
+                    <i class="fa-solid fa-cubes text-5xl mb-4 text-main"></i>
+                    <p class="text-2xl font-bold">الصف الثاني ثانوي</p>
+                </div>
+                
+                <!-- الصف الثالث ثانوي -->
+                <div class="grade-card flex flex-col items-center justify-center p-8 rounded-2xl bg-card shadow-xl cursor-pointer card-button" onclick="showGradeContent('3')">
+                    <i class="fa-solid fa-graduation-cap text-5xl mb-4 text-main"></i>
+                    <p class="text-2xl font-bold">الصف الثالث ثانوي</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- لوحة تحكم المدير -->
+    <div id="admin-page" class="page-transition hidden min-h-screen p-4">
+        <header class="w-full flex justify-between items-center py-6 px-4 fade-in">
+            <h1 class="text-3xl font-bold text-main cursor-pointer" onclick="showPage('home-page')">لوحة تحكم المدير</h1>
+            <button id="logout-btn-admin" class="bg-red-500 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-opacity-80 transition-transform transform hover:scale-105">تسجيل الخروج</button>
+        </header>
+        <main class="container mx-auto mt-8 px-4 fade-in">
+            <div class="bg-card p-8 rounded-2xl shadow-xl w-full max-w-lg mx-auto text-center fade-in">
+                <h2 class="text-3xl font-bold text-main mb-6">إضافة رصيد للطالب</h2>
+                <form id="add-balance-form" class="space-y-6">
+                    <div>
+                        <input type="email" id="student-email-input" placeholder="البريد الإلكتروني للطالب" required class="w-full px-5 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main transition-all">
+                    </div>
+                    <div>
+                        <input type="number" id="balance-amount-input" placeholder="مبلغ الرصيد" required class="w-full px-5 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-main transition-all">
+                    </div>
+                    <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-xl font-bold shadow-lg hover:bg-opacity-90 transition-transform transform hover:scale-105">إضافة الرصيد</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- صفحة الملف الشخصي -->
+    <div id="profile-page" class="page-transition hidden min-h-screen flex flex-col items-center justify-center p-4">
+        <header class="w-full flex justify-between items-center py-6 px-4 fade-in">
+            <h1 class="text-3xl font-bold text-main cursor-pointer" onclick="showPage('home-page')">منصة الجرابيع</h1>
+            <button onclick="history.back()" class="bg-gray-200 text-gray-600 px-4 py-2 rounded-full font-semibold shadow-md hover:bg-gray-300 transition-colors">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> العودة
+            </button>
+        </header>
+        <div class="bg-card p-8 rounded-2xl shadow-xl w-full max-w-md text-center fade-in">
+            <h2 class="text-3xl font-bold text-main mb-6">الملف الشخصي</h2>
+            <div class="mb-6 flex flex-col items-center">
+                <div class="relative w-32 h-32 rounded-full overflow-hidden mb-4">
+                    <img id="profile-picture" src="https://placehold.co/128x128/90caf9/fff?text=صورة" alt="صورة الملف الشخصي" class="w-full h-full object-cover cursor-pointer hover:opacity-75 transition-opacity">
+                    <input type="file" id="profile-picture-input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer">
+                </div>
+                <h3 id="profile-name" class="text-2xl font-bold"></h3>
+            </div>
+            <div class="space-y-4 text-right">
+                <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-xl flex justify-between items-center shadow-inner">
+                    <p class="text-secondary">البريد الإلكتروني:</p>
+                    <p id="profile-email" class="font-semibold"></p>
+                </div>
+                <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-xl flex justify-between items-center shadow-inner">
+                    <p class="text-secondary">رقم الهاتف:</p>
+                    <p id="profile-phone" class="font-semibold"></p>
+                </div>
+                <div class="balance-box">
+                    <p class="text-xl font-bold mb-2">رصيدك الحالي</p>
+                    <p id="profile-balance" class="text-4xl font-extrabold"></p>
+                </div>
+            </div>
+            <!-- زر العودة -->
+            <button id="back-from-profile" class="mt-8 bg-main text-white py-3 px-6 rounded-full font-bold shadow-lg hover:bg-opacity-90 transition-transform transform hover:scale-105" onclick="history.back()">العودة للوحة التحكم</button>
+        </div>
+    </div>
+
+    <!-- صفحة المحاضرات (الصف الثالث ثانوي) -->
+    <div id="grade-3-page" class="page-transition hidden min-h-screen p-4">
+        <header class="w-full flex justify-between items-center py-6 px-4 fade-in">
+            <h1 class="text-3xl font-bold text-main cursor-pointer" onclick="showPage('home-page')">منصة الجرابيع</h1>
+            <!-- زر العودة -->
+            <button id="back-from-grade" class="bg-gray-200 text-gray-600 px-4 py-2 rounded-full font-semibold shadow-md hover:bg-gray-300 transition-colors" onclick="history.back()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> العودة
+            </button>
+        </header>
+        <main class="container mx-auto mt-8 grid grid-cols-1 md:grid-cols-4 gap-6 px-4 fade-in">
+            <!-- قائمة المواد -->
+            <div class="md:col-span-3 bg-card p-8 rounded-2xl shadow-xl space-y-4">
+                <h2 class="text-2xl font-bold mb-4 text-main">المواد الدراسية</h2>
+                <div class="space-y-4">
+                    <button class="w-full text-right bg-gray-100 dark:bg-gray-800 p-4 rounded-xl font-semibold hover:bg-main hover:text-white transition-all duration-300" onclick="showLecture('chemistry')">الكيمياء</button>
+                    <button class="w-full text-right bg-gray-100 dark:bg-gray-800 p-4 rounded-xl font-semibold hover:bg-main hover:text-white transition-all duration-300" onclick="showLecture('arabic')">لغة عربية</button>
+                    <button class="w-full text-right bg-gray-100 dark:bg-gray-800 p-4 rounded-xl font-semibold hover:bg-main hover:text-white transition-all duration-300" onclick="showLecture('biology')">أحياء</button>
+                    <button class="w-full text-right bg-gray-100 dark:bg-gray-800 p-4 rounded-xl font-semibold hover:bg-main hover:text-white transition-all duration-300" onclick="showLecture('english')">انجليزية</button>
+                </div>
+            </div>
+            
+            <!-- قائمة المدرسين -->
+            <div class="md:col-span-1 bg-card p-8 rounded-2xl shadow-xl space-y-4">
+                <h2 class="text-2xl font-bold mb-4 text-main">المدرسون</h2>
+                <div class="space-y-4">
+                    <button class="w-full text-right bg-gray-100 dark:bg-gray-800 p-4 rounded-xl font-semibold hover:bg-main hover:text-white transition-all duration-300" onclick="showLecture('khaled-saqr')">مستر خالد صقر</button>
+                    <button class="w-full text-right bg-gray-100 dark:bg-gray-800 p-4 rounded-xl font-semibold hover:bg-main hover:text-white transition-all duration-300" onclick="showLecture('mohamed-salah')">مستر محمد صلاح</button>
+                    <button class="w-full text-right bg-gray-100 dark:bg-gray-800 p-4 rounded-xl font-semibold hover:bg-main hover:text-white transition-all duration-300" onclick="showLecture('abdelhamid-hamed')">مستر عبدالحميد حامد</button>
+                    <button class="w-full text-right bg-gray-100 dark:bg-gray-800 p-4 rounded-xl font-semibold hover:bg-main hover:text-white transition-all duration-300" onclick="showLecture('johnny')">مستر جوني</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- صفحة المحاضرة (قالب) -->
+    <div id="lecture-page" class="page-transition hidden min-h-screen p-4">
+        <header class="w-full flex justify-between items-center py-6 px-4 fade-in">
+            <h1 id="lecture-title" class="text-3xl font-bold text-main cursor-pointer" onclick="showPage('home-page')"></h1>
+            <!-- زر العودة -->
+            <button id="back-from-lecture" class="bg-gray-200 text-gray-600 px-4 py-2 rounded-full font-semibold shadow-md hover:bg-gray-300 transition-colors" onclick="history.back()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> العودة للمواد
+            </button>
+        </header>
+
+        <main class="container mx-auto mt-8 px-4 fade-in">
+            <div id="video-embed-container" class="video-container">
+                <!-- إطار الفيديو سيتم إدراجه هنا بواسطة JavaScript -->
+            </div>
+            
+            <div id="lecture-info" class="bg-card p-6 rounded-2xl shadow-xl mt-8 flex justify-between items-center flex-wrap">
+                <p class="text-2xl font-bold text-red-500">
+                    <span id="lecture-price">250 جنيه</span>
+                    <span class="text-secondary font-normal"> (المحاضرة مغلقة)</span>
+                </p>
+                <button id="buy-lecture-btn" class="bg-green-500 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:bg-opacity-90 transition-transform transform hover:scale-105 mt-4 md:mt-0">
+                    شراء المحاضرة
+                </button>
+                <p id="lecture-unlocked-text" class="text-xl font-bold text-green-500 hidden mt-4 md:mt-0">تم فتح المحاضرة!</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- النافذة المنبثقة للرسائل -->
+    <div id="message-modal" class="modal">
+        <div class="modal-content text-center">
+            <i id="modal-icon" class="text-5xl mb-4"></i>
+            <h3 id="modal-title" class="text-2xl font-bold mb-2"></h3>
+            <p id="modal-message" class="text-secondary"></p>
+            <button id="modal-close-btn" class="mt-6 bg-main text-white px-6 py-3 rounded-full font-bold hover:bg-opacity-90 transition-transform transform hover:scale-105">إغلاق</button>
+        </div>
+    </div>
+    
+    <!-- JavaScript لإدارة التفاعل بين الصفحات -->
+    <script>
+        // تعريف المتغيرات و العناصر
+        const pages = ['home-page', 'login-page', 'register-page', 'dashboard-page', 'profile-page', 'grade-3-page', 'lecture-page', 'forgot-password-page', 'admin-page'];
+        const pageElements = pages.reduce((acc, id) => {
+            acc[id] = document.getElementById(id);
+            return acc;
+        }, {});
+
+        const homePage = pageElements['home-page'];
+        const dashboardPage = pageElements['dashboard-page'];
+        const loginPage = pageElements['login-page'];
+        const registerPage = pageElements['register-page'];
+        const profilePage = pageElements['profile-page'];
+        const grade3Page = pageElements['grade-3-page'];
+        const lecturePage = pageElements['lecture-page'];
+        const forgotPasswordPage = pageElements['forgot-password-page'];
+        const adminPage = pageElements['admin-page'];
+        
+        // الأزرار
+        const showLoginBtn = document.getElementById('show-login-btn');
+        const showRegisterBtn = document.getElementById('show-register-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const logoutBtnAdmin = document.getElementById('logout-btn-admin');
+        const showProfileBtn = document.getElementById('show-profile-btn');
+        const forgotPasswordLink = document.getElementById('forgot-password-link');
+        
+        // النماذج
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const forgotPasswordForm = document.getElementById('forgot-password-form');
+        const addBalanceForm = document.getElementById('add-balance-form');
+        
+        // حقول تسجيل الدخول
+        const loginEmailInput = document.getElementById('login-email');
+        const loginPasswordInput = document.getElementById('login-password');
+        
+        // حقول التسجيل
+        const regFirstNameInput = document.getElementById('reg-first-name');
+        const regSecondNameInput = document.getElementById('reg-second-name');
+        const regThirdNameInput = document.getElementById('reg-third-name');
+        const regStudentPhoneInput = document.getElementById('reg-student-phone');
+        const regEmailInput = document.getElementById('reg-email');
+        const regPasswordInput = document.getElementById('reg-password');
+        
+        // حقول الملف الشخصي
+        const profileNameEl = document.getElementById('profile-name');
+        const profileEmailEl = document.getElementById('profile-email');
+        const profilePhoneEl = document.getElementById('profile-phone');
+        const profileBalanceEl = document.getElementById('profile-balance');
+        const profilePictureEl = document.getElementById('profile-picture');
+        const profilePictureInput = document.getElementById('profile-picture-input');
+        
+        // لوحة تحكم
+        const giftAlert = document.getElementById('gift-alert');
+
+        // صفحة المحاضرة
+        const lectureTitleEl = document.getElementById('lecture-title');
+        const videoEmbedContainer = document.getElementById('video-embed-container');
+        const lecturePriceEl = document.getElementById('lecture-price');
+        const buyLectureBtn = document.getElementById('buy-lecture-btn');
+        const lectureUnlockedText = document.getElementById('lecture-unlocked-text');
+
+        // عناصر النافذة المنبثقة
+        const messageModal = document.getElementById('message-modal');
+        const modalIcon = document.getElementById('modal-icon');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        // قائمة المحاضرات المتاحة
+        const lectures = {
+            'khaled-saqr': {
+                id: 'ZxSLUTfXFCM',
+                title: 'المحاضرة التأسيسية في الكيمياء',
+                teacher: 'خالد صقر',
+                price: 250
+            },
+            'chemistry': {
+                id: 'ZxSLUTfXFCM',
+                title: 'المحاضرة التأسيسية في الكيمياء',
+                teacher: 'خالد صقر',
+                price: 250
+            },
+            'mohamed-salah': {
+                id: 'nNh_Jq7mPbM',
+                title: 'المحاضرة التأسيسية للغة العربية',
+                teacher: 'محمد صلاح',
+                price: 250
+            },
+            'arabic': {
+                id: 'nNh_Jq7mPbM',
+                title: 'المحاضرة التأسيسية للغة العربية',
+                teacher: 'محمد صلاح',
+                price: 250
+            },
+            'abdelhamid-hamed': {
+                id: 'FMMn4jrxQds',
+                title: 'المحاضرة التأسيسية للغة الانجليزية',
+                teacher: 'عبدالحميد حامد',
+                price: 250
+            },
+            'english': {
+                id: 'FMMn4jrxQds',
+                title: 'المحاضرة التأسيسية للغة الانجليزية',
+                teacher: 'عبدالحميد حامد',
+                price: 250
+            },
+            'johnny': {
+                url: 'https://health.clevelandclinic.org/benefits-of-sex',
+                title: 'مستر جوني',
+                price: 250
+            },
+            'biology': {
+                id: 'pJLpnR4v61Q',
+                title: 'المحاضرة التأسيسية في الأحياء',
+                teacher: 'لا يوجد',
+                price: 250
+            }
+        };
+
+        // معلومات حساب المدير
+        const ADMIN_EMAIL = 'admin@jarabi.com';
+        const ADMIN_PASSWORD = 'admin123';
+
+        // وظيفة لعرض رسالة مخصصة
+        function showMessage(icon, title, message) {
+            modalIcon.className = 'text-5xl mb-4 ' + icon;
+            modalTitle.innerText = title;
+            modalMessage.innerText = message;
+            messageModal.style.display = 'block';
+        }
+
+        // وظيفة لإخفاء الرسالة المخصصة
+        function hideMessage() {
+            messageModal.style.display = 'none';
+        }
+
+        // وظيفة لإظهار صفحة معينة وإخفاء الباقي
+        function showPage(pageId) {
+            pages.forEach(id => {
+                const element = pageElements[id];
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+            const currentPage = pageElements[pageId];
+            if (currentPage) {
+                currentPage.classList.remove('hidden');
+            }
+        }
+
+        // وظيفة لإظهار أو إخفاء كلمة المرور
+        function togglePasswordVisibility(id, iconElement) {
+            const input = document.getElementById(id);
+            const icon = iconElement.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            }
+        }
+        
+        // وظيفة لتحديث معلومات المستخدم في لوحة التحكم
+        function updateDashboardUI() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) {
+                profileNameEl.innerText = `${user.firstName} ${user.secondName} ${user.thirdName}`;
+                profileEmailEl.innerText = user.email;
+                profilePhoneEl.innerText = user.studentPhone;
+                profileBalanceEl.innerText = `${user.balance} جنيه`;
+                if (user.profilePic) {
+                    profilePictureEl.src = user.profilePic;
+                }
+            }
+        }
+
+        // وظيفة لتسجيل الدخول
+        function loginUser(email, password) {
+            if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                localStorage.setItem('currentUserEmail', ADMIN_EMAIL);
+                showPage('admin-page');
+                return;
+            }
+
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.email === email && user.password === password) {
+                user.isLoggedIn = true;
+                if (!user.isFirstLogin) {
+                    user.balance += 500;
+                    user.isFirstLogin = true;
+                    localStorage.setItem('user', JSON.stringify(user));
+                    giftAlert.classList.remove('hidden');
+                } else {
+                    giftAlert.classList.add('hidden');
+                }
+                localStorage.setItem('user', JSON.stringify(user));
+                localStorage.setItem('currentUserEmail', user.email);
+                updateDashboardUI();
+                showPage('dashboard-page');
+                // عرض أيقونة الملف الشخصي
+                showProfileBtn.style.display = 'flex';
+            } else {
+                showMessage('fa-solid fa-triangle-exclamation text-red-500', 'خطأ في تسجيل الدخول', 'البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+            }
+        }
+
+        // وظيفة لعرض المحاضرات
+        function showLecture(lectureKey) {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const lecture = lectures[lectureKey];
+
+            if (!lecture) {
+                showMessage('fa-solid fa-circle-info text-blue-500', 'محاضرة غير متوفرة', 'هذه المحاضرة غير متوفرة حالياً.');
+                return;
+            }
+
+            // إظهار صفحة المحاضرة
+            showPage('lecture-page');
+
+            // تحديث محتوى الصفحة
+            lectureTitleEl.innerText = lecture.title;
+            
+            // تحقق من نوع المحاضرة (فيديو أو رابط خارجي)
+            if (lecture.url) {
+                // المحاضرة هي رابط خارجي
+                videoEmbedContainer.innerHTML = ''; // إفراغ الـ iframe
+                lecturePriceEl.innerText = '';
+                buyLectureBtn.classList.add('hidden');
+                lectureUnlockedText.classList.add('hidden');
+                // فتح الرابط في نافذة جديدة
+                window.open(lecture.url, '_blank');
+                // العودة للصفحة السابقة
+                setTimeout(() => history.back(), 500); 
+            } else {
+                // المحاضرة هي فيديو
+                const isLectureUnlocked = user.unlockedLectures?.includes(lectureKey);
+                
+                if (isLectureUnlocked) {
+                    // المحاضرة مفتوحة
+                    videoEmbedContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${lecture.id}?modestbranding=1&rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+                    lecturePriceEl.classList.add('hidden');
+                    buyLectureBtn.classList.add('hidden');
+                    lectureUnlockedText.classList.remove('hidden');
+                } else {
+                    // المحاضرة مغلقة
+                    videoEmbedContainer.innerHTML = `<div class="w-full h-full bg-gray-300 dark:bg-gray-800 flex items-center justify-center rounded-xl text-center">
+                        <p class="text-xl font-bold text-secondary">هذه المحاضرة مغلقة. يرجى الشراء لفتحها.</p>
+                    </div>`;
+                    lecturePriceEl.classList.remove('hidden');
+                    lecturePriceEl.innerText = `${lecture.price} جنيه (المحاضرة مغلقة)`;
+                    buyLectureBtn.classList.remove('hidden');
+                    lectureUnlockedText.classList.add('hidden');
+                    
+                    buyLectureBtn.onclick = () => {
+                        buyLecture(lectureKey);
+                    };
+                }
+            }
+        }
+        
+        // وظيفة لشراء المحاضرة
+        function buyLecture(lectureKey) {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const lecture = lectures[lectureKey];
+            
+            if (user.balance >= lecture.price) {
+                user.balance -= lecture.price;
+                user.unlockedLectures = user.unlockedLectures || [];
+                user.unlockedLectures.push(lectureKey);
+                localStorage.setItem('user', JSON.stringify(user));
+                updateDashboardUI();
+                showMessage('fa-solid fa-circle-check text-green-500', 'نجاح!', 'تم شراء المحاضرة بنجاح!');
+                showLecture(lectureKey); // إعادة تحميل الصفحة لعرض الفيديو
+            } else {
+                showMessage('fa-solid fa-circle-exclamation text-red-500', 'رصيد غير كافٍ', 'رصيدك لا يكفي لشراء هذه المحاضرة.');
+            }
+        }
+        
+        // وظيفة لعرض محتوى الصف الدراسي
+        function showGradeContent(grade) {
+            if (grade === '1' || grade === '2') {
+                showMessage('fa-solid fa-circle-info text-blue-500', 'قريباً!', 'لم تتوفر محاضرات الآن.');
+            } else if (grade === '3') {
+                showPage('grade-3-page');
+            }
+        }
+
+        // إضافة مستمعات الأحداث
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUserEmail = localStorage.getItem('currentUserEmail');
+            if (currentUserEmail === ADMIN_EMAIL) {
+                showPage('admin-page');
+            } else {
+                const user = JSON.parse(localStorage.getItem('user'));
+                if (user && user.isLoggedIn) {
+                    updateDashboardUI();
+                    showPage('dashboard-page');
+                    // إظهار أيقونة الملف الشخصي
+                    showProfileBtn.style.display = 'flex';
+                    // إظهار رسالة الهدية إذا كانت أول مرة تسجيل دخول
+                    if (user.isFirstLogin && localStorage.getItem('gift-shown') !== 'true') {
+                        giftAlert.classList.remove('hidden');
+                        localStorage.setItem('gift-shown', 'true');
+                        setTimeout(() => {
+                             giftAlert.classList.add('hidden');
+                        }, 5000); // إخفاء الرسالة بعد 5 ثواني
+                    } else {
+                        giftAlert.classList.add('hidden');
+                    }
+                } else {
+                    showPage('home-page');
+                    // إخفاء أيقونة الملف الشخصي في البداية
+                    showProfileBtn.style.display = 'none';
+                }
+            }
+        });
+
+        showLoginBtn.addEventListener('click', () => showPage('login-page'));
+        showRegisterBtn.addEventListener('click', () => showPage('register-page'));
+        
+        logoutBtn.addEventListener('click', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) {
+                user.isLoggedIn = false;
+                localStorage.setItem('user', JSON.stringify(user));
+            }
+            localStorage.removeItem('currentUserEmail');
+            showPage('home-page');
+        });
+
+        logoutBtnAdmin.addEventListener('click', () => {
+            localStorage.removeItem('currentUserEmail');
+            showPage('home-page');
+        });
+
+        showProfileBtn.addEventListener('click', () => showPage('profile-page'));
+
+        forgotPasswordLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('forgot-password-page');
+        });
+
+        // معالج حدث تسجيل الدخول
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = loginEmailInput.value;
+            const password = loginPasswordInput.value;
+            loginUser(email, password);
+        });
+
+        // معالج حدث إنشاء الحساب
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const firstName = regFirstNameInput.value;
+            const secondName = regSecondNameInput.value;
+            const thirdName = regThirdNameInput.value;
+            const studentPhone = regStudentPhoneInput.value;
+            const guardianPhone = document.getElementById('reg-guardian-phone').value;
+            const governorate = document.getElementById('reg-governorate').value;
+            const grade = document.getElementById('reg-grade').value;
+            const email = regEmailInput.value;
+            const password = regPasswordInput.value;
+            
+            // التحقق من وجود حساب المدير
+            if (email === ADMIN_EMAIL) {
+                showMessage('fa-solid fa-triangle-exclamation text-red-500', 'خطأ في التسجيل', 'هذا البريد الإلكتروني محجوز كمدير.');
+                return;
+            }
+
+            const existingUser = JSON.parse(localStorage.getItem('user'));
+            if (existingUser && existingUser.email === email) {
+                showMessage('fa-solid fa-triangle-exclamation text-red-500', 'خطأ في التسجيل', 'البريد الإلكتروني مستخدم بالفعل.');
+                return;
+            }
+
+            const newUser = {
+                firstName, secondName, thirdName,
+                studentPhone, guardianPhone,
+                governorate, grade,
+                email, password,
+                balance: 0,
+                unlockedLectures: [],
+                isFirstLogin: false,
+                isLoggedIn: false
+            };
+            
+            localStorage.setItem('user', JSON.stringify(newUser));
+            showMessage('fa-solid fa-circle-check text-green-500', 'نجاح!', 'تم إنشاء الحساب بنجاح! سيتم تسجيل دخولك الآن.');
+            
+            // تسجيل الدخول تلقائياً
+            loginUser(email, password);
+        });
+
+        // معالج حدث نسيت كلمة المرور
+        forgotPasswordForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('forgot-email').value;
+            const newPassword = document.getElementById('forgot-password').value;
+            const confirmPassword = document.getElementById('forgot-confirm-password').value;
+            
+            if (newPassword !== confirmPassword) {
+                showMessage('fa-solid fa-triangle-exclamation text-red-500', 'خطأ في إعادة التعيين', 'كلمة المرور الجديدة وتأكيدها غير متطابقين.');
+                return;
+            }
+            
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.email === email) {
+                user.password = newPassword;
+                localStorage.setItem('user', JSON.stringify(user));
+                showMessage('fa-solid fa-circle-check text-green-500', 'نجاح!', 'تم تحديث كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.');
+                showPage('login-page');
+            } else {
+                showMessage('fa-solid fa-circle-exclamation text-red-500', 'بريد إلكتروني غير موجود', 'البريد الإلكتروني غير موجود.');
+            }
+        });
+        
+        // معالج تغيير صورة الملف الشخصي
+        profilePictureInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const user = JSON.parse(localStorage.getItem('user'));
+                    user.profilePic = event.target.result;
+                    localStorage.setItem('user', JSON.stringify(user));
+                    profilePictureEl.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // معالج التبديل بين الوضع الفاتح والداكن
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        // معالج إغلاق النافذة المنبثقة
+        modalCloseBtn.addEventListener('click', hideMessage);
+        window.onclick = function(event) {
+            if (event.target == messageModal) {
+                hideMessage();
+            }
+        };
+
+        // معالج حدث إضافة الرصيد (للمدير)
+        addBalanceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const studentEmail = document.getElementById('student-email-input').value;
+            const amount = parseInt(document.getElementById('balance-amount-input').value);
+            
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.email === studentEmail) {
+                if (isNaN(amount) || amount <= 0) {
+                    showMessage('fa-solid fa-circle-exclamation text-red-500', 'خطأ', 'الرجاء إدخال مبلغ صحيح.');
+                    return;
+                }
+                user.balance = (user.balance || 0) + amount;
+                localStorage.setItem('user', JSON.stringify(user));
+                showMessage('fa-solid fa-circle-check text-green-500', 'نجاح!', `تم إضافة ${amount} جنيه إلى رصيد الطالب ${studentEmail} بنجاح.`);
+            } else {
+                showMessage('fa-solid fa-circle-exclamation text-red-500', 'خطأ', 'لم يتم العثور على هذا البريد الإلكتروني للطالب.');
+            }
+        });
+    </script>
+</body>
+</html>
